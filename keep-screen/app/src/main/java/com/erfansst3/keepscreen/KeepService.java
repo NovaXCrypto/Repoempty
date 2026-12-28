@@ -19,7 +19,7 @@ public class KeepService extends Service {
    getSystemService(NotificationManager.class).createNotificationChannel(c);
   }
   Notification.Builder n = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this,id) : new Notification.Builder(this);
-  startForeground(1,n.setContentTitle("Keep Screen On").setContentText("صفحه نمایش روشن نگه داشته می‌شود").setSmallIcon(android.R.drawable.ic_lock_idle_wake).build());
+  startForeground(1,n.setContentTitle("Keep Screen On").setContentText("صفحه نمایش روشن نگه داشته می‌شود").setSmallIcon(android.R.drawable.ic_lock_power_off).build());
   PowerManager pm = (PowerManager)getSystemService(POWER_SERVICE);
   lock = pm.newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK|PowerManager.ACQUIRE_CAUSES_WAKEUP,"KeepScreen:Display");
   lock.setReferenceCounted(false);
